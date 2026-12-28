@@ -1,6 +1,10 @@
 # SAI - Sponsored AI Credits
 
-Launch SAI from VS Code and keep your wallet status visible while Claude Code and Codex wait.
+> SponsoredAI shut down in December 2026. This package is no longer maintained. Please do not install it.
+>
+> If you still have the extension (`Sacud.sponsoredai-credits`), uninstall it from VS Code.
+
+The rest of this page describes how the extension worked while the project was active.
 
 ## Features
 
@@ -39,18 +43,6 @@ Install / Update CLI
 Diagnostics
 ```
 
-## Install SAI CLI
-
-This extension does not install the SAI CLI silently. Use `SAI: Install CLI` to confirm the install/update command in a visible integrated terminal:
-
-```bash
-npm install -g @sponsoredai/cli
-```
-
-## Install The Extension
-
-After Marketplace publication, install `Sacud.sponsoredai-credits` from VS Code. Tagged GitHub releases also attach a `.vsix` package that can be installed with VS Code's "Install from VSIX..." command.
-
 ## Privacy And Security
 
 The extension is a launcher, wallet, and sponsor surface only.
@@ -65,7 +57,7 @@ The extension is a launcher, wallet, and sponsor surface only.
 - For the sponsor banner, the extension polls the local SAI gateway's `http://127.0.0.1:8787/v1/status` for an in-flight request count only (never request content), and fetches a sponsor card and reports a billable impression through the gateway's local `POST /v1/sai/placements/next` and `/v1/sai/placements/event` endpoints, falling back to running `sai placement next`/`sai placement event` when the gateway endpoints are unavailable. Gateway host/port settings are machine-scoped, and the extension only connects to loopback hosts (`127.0.0.1`, `localhost`, or `::1`). The banner does not load remote sponsor images; sponsor clicks open only backend-issued HTTPS redirect URLs. Like the terminal and desktop-overlay surfaces, attendance is client-attested: credit only accrues when the window is focused, the banner is visible, and you produced genuine keyboard/mouse activity in the last 30 seconds (programmatic editor events and the agent's own file edits do not count). The backend independently enforces the five-second hold, surface pinning, and per-install caps, so the worst a spoofed client can do is bounded by those caps.
 - CLI installation always requires confirmation and runs in a visible integrated terminal, started in your home directory so a workspace `.npmrc` cannot redirect the install.
 
-SAI itself is designed to measure wait time, not your work. See the [SAI trust boundary](https://sponsoredai.dev/trust) for the full client behavior.
+SAI itself is designed to measure wait time, not your work. See the [SAI trust boundary](../TRUST.md) for the full client behavior.
 
 ## Development
 
@@ -77,5 +69,3 @@ npm run version:check
 npm test
 npm run package:smoke
 ```
-
-The generated VSIX can be installed locally with VS Code's "Install from VSIX..." command.
